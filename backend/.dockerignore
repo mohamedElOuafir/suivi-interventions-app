@@ -5,3 +5,7 @@ node_modules/
 .env.example
 
 *.sql
+
+tests/
+
+vitest.config.js
