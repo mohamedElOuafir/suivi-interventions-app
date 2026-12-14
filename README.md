@@ -1,72 +1,152 @@
-# SUIVI-INTERVENTIONS-APP
-*Empowering Seamless Interventions for a Smarter Future*
+# Suivi Interventions
 
-![last-commit](https://img.shields.io/github/last-commit/mohamedElOuafir/suivi-interventions-app?style=flat&logo=git&logoColor=white&color=0080ff)
-![repo-top-language](https://img.shields.io/github/languages/top/mohamedElOuafir/suivi-interventions-app?style=flat&color=0080ff)
-![repo-language-count](https://img.shields.io/github/languages/count/mohamedElOuafir/suivi-interventions-app?style=flat&color=0080ff)
+*Empowering seamless interventions for a smarter future.*
 
-### Built with:
-![Express](https://img.shields.io/badge/Express-000000.svg?style=flat&logo=Express&logoColor=white)
-![JSON](https://img.shields.io/badge/JSON-000000.svg?style=flat&logo=JSON&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000.svg?style=flat&logo=Markdown&logoColor=white)
-![npm](https://img.shields.io/badge/npm-CB3837.svg?style=flat&logo=npm&logoColor=white)
-![dotenv](https://img.shields.io/badge/.ENV-ECD53F.svg?style=flat&logo=dotenv&logoColor=black)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat&logo=JavaScript&logoColor=black)  
-![React](https://img.shields.io/badge/React-61DAFB.svg?style=flat&logo=React&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?style=flat&logo=TypeScript&logoColor=white)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5.svg?style=flat&logo=Cloudinary&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF.svg?style=flat&logo=Vite&logoColor=white)
-![ESLint](https://img.shields.io/badge/ESLint-4B32C3.svg?style=flat&logo=ESLint&logoColor=white)
-![Chart.js](https://img.shields.io/badge/Chart.js-FF6384.svg?style=flat&logo=chartdotjs&logoColor=white)
+A full-stack application for organizing service requests and maintenance interventions. The project combines a React and TypeScript frontend with a Node.js and Express API, MySQL persistence, Docker Compose, and cloud image handling.
 
----
+![Last commit](https://img.shields.io/github/last-commit/mohamedElOuafir/suivi-interventions-app?style=flat&logo=git&color=0080ff)
+![Top language](https://img.shields.io/github/languages/top/mohamedElOuafir/suivi-interventions-app?style=flat&color=0080ff)
+![Language count](https://img.shields.io/github/languages/count/mohamedElOuafir/suivi-interventions-app?style=flat&color=0080ff)
 
-## 📑 Table of Contents
+## Contents
+
 - [Overview](#overview)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Testing](#testing)
+- [Features](#features)
+- [Technology](#technology)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Run with Docker Compose](#run-with-docker-compose)
+- [Development commands](#development-commands)
+- [Testing](#testing)
+- [Security notes](#security-notes)
 
----
+## Overview
 
-## 📖 Overview
-**suivi-interventions-app** is a comprehensive full-stack platform designed to streamline maintenance and intervention workflows through a modern, scalable architecture.  
+The application supports workflows around users, requests, and interventions, with role-based access and image upload support. The codebase separates the frontend, backend, and database, and includes container definitions for local orchestration.
 
-It combines a **React + TypeScript frontend** with a **Node.js + Express backend**, ensuring efficient development and robust performance.  
+## Features
 
-### Why suivi-interventions-app?
-This project empowers developers and organizations to build and maintain complex service management systems with ease.  
+- **Intervention workflow:** manage service requests and intervention-related records through a web interface.
+- **Authentication and access control:** JWT-based authentication and role-aware authorization in the backend.
+- **Image handling:** upload middleware and Cloudinary storage integration.
+- **Operational views:** frontend dependencies include charting and PDF generation for reporting workflows.
+- **Persistent data:** MySQL 8 with initialization scripts and a health check.
+- **Containerized local setup:** Compose starts the database, API, and web client.
 
-**Core Features:**
-- 🛠️ **Modern Frontend:** React, TypeScript, Vite, and ESLint for fast, reliable UI development.  
-- 🔒 **Secure Backend:** JWT authentication, role-based access, and secure image handling with Cloudinary.  
-- 📁 **Efficient Image Management:** Middleware and cloud storage for seamless media uploads.  
-- ⚙️ **Modular Architecture:** Clear separation of concerns for scalable, maintainable code.  
-- 🚀 **Developer Productivity:** Hot Module Replacement, strict type checking, and automated workflows.  
-- 📊 **Comprehensive Management:** User, request, and intervention handling with real-time updates.  
+## Technology
 
----
+| Area | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, React Router |
+| API | Node.js, Express |
+| Database | MySQL 8, mysql2 |
+| Authentication | JSON Web Tokens, bcrypt |
+| Media | Cloudinary, Multer |
+| Local orchestration | Docker Compose |
+| Quality tools | ESLint, Vitest, Supertest |
 
-## 🚀 Getting Started
+## Architecture
+
+```text
+Browser
+  │
+  ▼
+React + TypeScript frontend :8080
+  │ HTTP / JSON
+  ▼
+Express API :3000 ───── MySQL :3306
+  │
+  └── Cloudinary for uploaded media
+```
+
+The frontend and backend each have their own package manifest and Dockerfile. The root `docker-compose.yaml` waits for the MySQL health check before starting the backend, then starts the frontend.
+
+## Getting started
 
 ### Prerequisites
-This project requires the following dependencies:
-- **Programming Language:** TypeScript  
-- **Package Manager:** npm  
 
----
+- Node.js and npm
+- Docker and Docker Compose (for the containerized setup)
+- A Cloudinary account for image upload features
 
-### Installation
-Clone and install dependencies:
+### Clone the repository
 
-```sh
-# Clone the repository
-git clone https://github.com/mohamedElOuafir/suivi-interventions-app
-
-# Navigate to project directory
+```bash
+git clone https://github.com/mohamedElOuafir/suivi-interventions-app.git
 cd suivi-interventions-app
+```
 
-# Install dependencies
+### Configure the backend
+
+Copy the example environment file and set values for your local environment:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Review `backend/.env.example` and the Compose file for the expected database, JWT, and Cloudinary settings. Use strong local credentials and do not commit `backend/.env`.
+
+### Run with Docker Compose
+
+From the repository root:
+
+```bash
+docker compose up --build
+```
+
+The Compose configuration maps the frontend to port `8080`, the API to port `3000`, and MySQL to port `3306`. Open the frontend at [http://localhost:8080](http://localhost:8080). The database is initialized from scripts under `backend/database/init`.
+
+To stop the services:
+
+```bash
+docker compose down
+```
+
+Add `-v` only when you intentionally want to remove the persistent database volume.
+
+## Development commands
+
+Install dependencies separately for each application:
+
+```bash
+cd backend
 npm install
+npm test
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend also defines `npm run build`, `npm run lint`, `npm run preview`, and `npm test`. The backend test script runs Vitest; Supertest is available for API-level tests.
+
+## Configuration
+
+The backend reads its configuration from environment variables. Start from `backend/.env.example` and keep real secrets out of version control. The frontend API URL and the allowed CORS origin may need adjustment when running outside the supplied Docker setup.
+
+## Testing
+
+Run the test scripts from their respective directories:
+
+```bash
+cd backend && npm test
+cd frontend && npm test
+```
+
+The repository includes backend tests and a Vitest configuration for the frontend. Add environment-specific configuration required by individual tests before running them.
+
+## Security notes
+
+- Never commit `.env` files, database passwords, JWT secrets, or Cloudinary credentials.
+- Restrict CORS to trusted frontend origins.
+- Protect administrative and intervention operations with server-side authorization checks.
+- Back up the MySQL volume before removing or replacing it.
+
+## License
+
+No license is currently specified in this repository.
